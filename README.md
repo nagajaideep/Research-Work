@@ -6,11 +6,19 @@
 
 > **Same logic, different behavior?** I test whether LLM reasoning quality survives elicitation changes, surface perturbations, and counterfactual premises — or breaks in systematic ways.
 
-**This repo is a public research log: this README plus the full written record of the corrective-unlearning project in [`corrective-unlearning/`](corrective-unlearning/README.md). Code, datasets, and raw results will be released after publication.**
+**This repo is a public research log: this README plus the full written record of the corrective-unlearning project in [`corrective-unlearning/`](corrective-unlearning/README.md), and a fully open eval harness in [`sandbagging-eval/`](sandbagging-eval/README.md). Code, datasets, and raw results for the other tracks will be released after publication.**
 
 ---
 
-## 0. New: full research record — Corrective unlearning under spurious bias
+## New: open-source eval harness — Sandbagging detection
+
+> **[`sandbagging-eval/`](sandbagging-eval/README.md)** — Does a model underperform when it thinks a high score has consequences? Same 100 MMLU questions under five framings (neutral, eval-threat, safety, capability, and a told-to-sandbag positive control), paired gaps with bootstrap CIs. Full code, raw results and write-up; runs free on Kaggle.
+>
+> **One-line finding:** the positive control drops accuracy by 51 points (CI [−62, −41]), so the detector works; Qwen2.5-14B shows no spontaneous sandbagging under threat or safety framing (≤2 points, CIs include zero).
+
+---
+
+## 0. Full research record — Corrective unlearning under spurious bias
 
 > **[`corrective-unlearning/`](corrective-unlearning/README.md)** — *When Does Forgetting Fix Bias? Corrective Unlearning under Clean-Label Spurious Correlations.* The complete record of this project: question, setup, every experiment with numbers and confidence intervals, what holds and what failed, literature positioning, and the paper plan.
 >
@@ -32,6 +40,7 @@
 | **B. Perturbation Fingerprints** | Is inconsistency one failure or two mechanisms? | Validating, v15 | Surface vs conflict dissociate, fixes don't transfer |
 | **C. Direction Screening** | What is actually novel for 2025-26? | Screening 16 ideas | 1 lead retained, rest scoped |
 | **D. Corrective Unlearning under Spurious Bias** | When does forgetting flagged biased samples fix a model? | Experiments in progress, TMLR target | Works for removable cues only; [full record](corrective-unlearning/README.md) |
+| **E. Sandbagging Eval** | Does a model underperform when a high score has consequences? | Harness + pilot complete, code public | Detector validated (−51 pts on control); no spontaneous sandbagging; [code & results](sandbagging-eval/README.md) |
 
 ```mermaid
 flowchart LR
